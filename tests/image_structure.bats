@@ -44,6 +44,11 @@ IMAGE="${IMAGE_NAME:-pygmystack/haproxy:test}"
     [ "$status" -eq 0 ]
 }
 
+@test "/app/haproxy.fallback.cfg is a valid haproxy config" {
+    run docker run --rm --entrypoint haproxy "${IMAGE}" -c -f /app/haproxy.fallback.cfg
+    [ "$status" -eq 0 ]
+}
+
 @test "/app/haproxy.tmpl exists" {
     run docker run --rm "${IMAGE}" test -f /app/haproxy.tmpl
     [ "$status" -eq 0 ]
